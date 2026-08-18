@@ -19,7 +19,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
     const duration = 4500;
     const end = Date.now() + duration;
 
-    const colors = ["#f472b6", "#fb923c", "#a78bfa", "#fbbf24", "#f87171", "#ec4899"];
+    const colors = ["#e76f71", "#f4a261", "#f8bbd0", "#e57373", "#e07a5f", "#ffd166"];
 
     const frame = () => {
       confetti({
@@ -62,7 +62,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
       exit={{ opacity: 0 }}
     >
       <motion.div
-        className="text-6xl sm:text-7xl mb-6"
+        className="text-6xl sm:text-7xl mb-4"
         initial={{ scale: 0, rotate: -10 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ ...softSpring, delay: 0.2 }}
@@ -71,7 +71,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
       </motion.div>
 
       <motion.h1
-        className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-pink-400 via-rose-400 to-orange-300 bg-clip-text text-transparent mb-3 tracking-tight"
+        className="text-3xl sm:text-5xl font-serif-italic font-extrabold text-rose-500 mb-3 tracking-tight"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...softSpring, delay: 0.3 }}
@@ -80,7 +80,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
       </motion.h1>
 
       <motion.p
-        className="text-xl sm:text-2xl text-pink-300/90 font-medium mb-2"
+        className="text-xl sm:text-2xl text-rose-400 font-medium mb-2"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...softSpring, delay: 0.4 }}
@@ -89,15 +89,15 @@ export default function Celebration({ onReplay }: CelebrationProps) {
       </motion.p>
 
       <motion.div
-        className="mt-6 mb-10 max-w-sm mx-auto p-6 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/10 shadow-xl"
+        className="mt-6 mb-8 max-w-sm mx-auto p-6 rounded-3xl bg-white/90 backdrop-blur-xl border border-rose-100 shadow-xl shadow-rose-900/5"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...softSpring, delay: 0.5 }}
       >
-        <p className="text-base sm:text-lg text-white/90 font-medium mb-3">
+        <p className="text-base sm:text-lg text-gray-800 font-bold mb-3">
           I knew you couldn&apos;t resist me! 🥰
         </p>
-        <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+        <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
           Thank you for being my girlfriend, my best friend, and my favorite person to annoy every single day. Here&apos;s to endless laughs, memories & nonsense! 🥂✨
         </p>
       </motion.div>
@@ -138,7 +138,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
 
         <motion.button
           onClick={onReplay}
-          className="mt-4 px-7 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500 shadow-lg shadow-pink-500/25 cursor-pointer hover:brightness-110 transition-all"
+          className="mt-2 px-8 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 shadow-lg shadow-rose-400/25 cursor-pointer hover:brightness-105 transition-all"
           whileTap={{ scale: 0.93 }}
           whileHover={{ scale: 1.04 }}
         >

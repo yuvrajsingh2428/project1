@@ -18,12 +18,12 @@ interface Particle {
   maxLife: number;
 }
 
-const COLORS = [
-  "rgba(244, 114, 182, 0.7)",
-  "rgba(251, 146, 60, 0.5)",
-  "rgba(167, 139, 250, 0.6)",
-  "rgba(253, 186, 116, 0.5)",
-  "rgba(252, 165, 165, 0.6)",
+const PASTEL_COLORS = [
+  "rgba(231, 111, 113, 0.45)", // Soft Warm Rose
+  "rgba(244, 162, 161, 0.55)", // Soft Blush Pink
+  "rgba(224, 122, 95, 0.45)",  // Coral Rose
+  "rgba(244, 162, 97, 0.45)",  // Warm Honey Gold
+  "rgba(214, 137, 160, 0.5)",  // Soft Mauve Pink
 ];
 
 export default function FloatingHearts({ intensity = 1 }: { intensity?: number }) {
@@ -37,16 +37,16 @@ export default function FloatingHearts({ intensity = 1 }: { intensity?: number }
       return {
         x: Math.random() * canvas.width,
         y: canvas.height + 10 + Math.random() * 40,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: -(0.3 + Math.random() * 0.7) * intensity,
-        size: 6 + Math.random() * 14,
-        opacity: 0.2 + Math.random() * 0.5,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: -(0.3 + Math.random() * 0.6) * intensity,
+        size: 7 + Math.random() * 14,
+        opacity: 0.3 + Math.random() * 0.45,
         rotation: Math.random() * Math.PI * 2,
         rotationSpeed: (Math.random() - 0.5) * 0.02,
         type: types[Math.floor(Math.random() * types.length)],
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        color: PASTEL_COLORS[Math.floor(Math.random() * PASTEL_COLORS.length)],
         life: 0,
-        maxLife: 300 + Math.random() * 200,
+        maxLife: 320 + Math.random() * 220,
       };
     },
     [intensity]
@@ -98,7 +98,7 @@ export default function FloatingHearts({ intensity = 1 }: { intensity?: number }
     handleResize();
     window.addEventListener("resize", handleResize);
 
-    const maxParticles = Math.floor(18 * intensity);
+    const maxParticles = Math.floor(20 * intensity);
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);

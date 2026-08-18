@@ -48,7 +48,7 @@ export default function FinalIntro({ onComplete }: FinalIntroProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={softSpring}
-          className="text-2xl sm:text-3xl text-white/70 font-medium"
+          className="text-2xl sm:text-3xl font-serif-italic font-bold text-gray-700"
         >
           {introLines[step]?.text}
         </motion.p>

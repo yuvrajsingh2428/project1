@@ -65,9 +65,9 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
       exit={{ opacity: 0, scale: 0.95 }}
       transition={softSpring}
     >
-      <motion.div className="w-full max-w-md mx-auto rounded-3xl bg-white/[0.06] backdrop-blur-2xl border border-white/15 p-8 sm:p-10 shadow-2xl shadow-purple-950/40 relative overflow-hidden">
+      <motion.div className="w-full max-w-md mx-auto rounded-3xl bg-white/90 backdrop-blur-xl border border-rose-100 p-8 sm:p-10 shadow-xl shadow-rose-900/5 relative overflow-hidden">
         {/* Glow effect */}
-        <div className={`absolute -inset-1 rounded-3xl bg-gradient-to-r ${isAlert ? "from-red-500/30 via-rose-500/30 to-orange-500/30" : "from-pink-500/20 via-purple-500/20 to-orange-500/20"} opacity-70 blur-xl pointer-events-none transition-colors duration-500`} />
+        <div className={`absolute -inset-1 rounded-3xl bg-gradient-to-r ${isAlert ? "from-red-200/50 via-rose-200/50 to-orange-200/50" : "from-rose-100/50 via-pink-100/50 to-amber-100/50"} opacity-70 blur-xl pointer-events-none transition-colors duration-500`} />
 
         {/* Animated Icon */}
         <motion.div
@@ -88,12 +88,12 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={softSpring}
-            className={`text-xl sm:text-2xl font-bold leading-relaxed mb-6 relative z-10 ${
+            className={`text-xl sm:text-2xl font-serif-italic font-bold leading-relaxed mb-6 relative z-10 ${
               isAlert
-                ? "text-rose-400 font-extrabold"
+                ? "text-rose-500 font-extrabold"
                 : isFinalResult
-                ? "bg-gradient-to-r from-pink-400 via-rose-400 to-orange-300 bg-clip-text text-transparent"
-                : "text-white/90"
+                ? "text-rose-600 font-extrabold"
+                : "text-gray-800"
             }`}
           >
             {step?.text}
@@ -102,12 +102,12 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
 
         {/* Progress Bar */}
         {!isFinalResult && (
-          <div className="w-full h-3 bg-white/10 rounded-full overflow-hidden p-0.5 border border-white/10 relative z-10">
+          <div className="w-full h-3 bg-rose-50 rounded-full overflow-hidden p-0.5 border border-rose-100 relative z-10">
             <motion.div
               className={`h-full rounded-full ${
                 isAlert
-                  ? "bg-gradient-to-r from-red-500 to-rose-500 animate-pulse"
-                  : "bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400"
+                  ? "bg-gradient-to-r from-red-400 to-rose-500 animate-pulse"
+                  : "bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400"
               }`}
               style={{ width: `${progress}%` }}
               transition={{ duration: 0.05 }}
@@ -118,7 +118,7 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
         {/* Pulse scanner ring effect */}
         {!isFinalResult && (
           <motion.div
-            className="w-16 h-16 rounded-full border-2 border-pink-400/40 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-16 h-16 rounded-full border-2 border-rose-300/40 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
             animate={{
               scale: [1, 2.2, 1],
               opacity: [0.6, 0, 0.6],

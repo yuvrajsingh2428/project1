@@ -102,7 +102,7 @@ export default function QuestionCard({
           💖
         </motion.div>
         <motion.p
-          className="text-xl text-pink-400 mt-4 font-semibold"
+          className="text-xl sm:text-2xl text-rose-500 mt-4 font-serif-italic font-bold"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -145,32 +145,34 @@ export default function QuestionCard({
         animate={{ opacity: 1, scale: 1 }}
         transition={softSpring}
       >
-        <motion.p
-          className="text-2xl sm:text-3xl text-white/90 font-semibold mb-8 max-w-sm leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          {currentMsg}
-        </motion.p>
+        <motion.div className="w-full max-w-md mx-auto rounded-3xl bg-white/90 backdrop-blur-xl border border-rose-100 p-8 sm:p-10 shadow-xl shadow-rose-900/5">
+          <motion.p
+            className="text-2xl sm:text-3xl font-serif-italic text-gray-800 font-bold mb-8 leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            {currentMsg}
+          </motion.p>
 
-        {!isLast && (
-          <div className="flex gap-4">
-            <motion.button
-              onClick={handleYes}
-              className="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-pink-500 to-rose-500 cursor-pointer shadow-lg shadow-pink-500/20"
-              {...buttonTap}
-            >
-              {question.yesLabel || "YES ❤️"}
-            </motion.button>
-            <motion.button
-              onClick={handleNo}
-              className="px-6 py-3 rounded-xl font-semibold text-white/80 bg-white/10 backdrop-blur-sm border border-white/10 cursor-pointer"
-              {...buttonTap}
-            >
-              {question.noLabel || "NO"}
-            </motion.button>
-          </div>
-        )}
+          {!isLast && (
+            <div className="flex gap-4 items-center justify-center">
+              <motion.button
+                onClick={handleYes}
+                className="px-7 py-3 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-md shadow-rose-400/25"
+                {...buttonTap}
+              >
+                {question.yesLabel || "YES ❤️"}
+              </motion.button>
+              <motion.button
+                onClick={handleNo}
+                className="px-6 py-3 rounded-2xl font-semibold text-gray-700 bg-gray-100 border border-gray-200 cursor-pointer"
+                {...buttonTap}
+              >
+                {question.noLabel || "NO"}
+              </motion.button>
+            </div>
+          )}
+        </motion.div>
       </motion.div>
     );
   }
@@ -205,7 +207,7 @@ export default function QuestionCard({
       {/* Progress */}
       {!isFinal && (
         <motion.p
-          className="text-xs text-white/40 mb-6 tracking-widest uppercase font-semibold"
+          className="text-xs sm:text-sm text-rose-500/80 mb-6 tracking-widest uppercase font-bold"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.1 }}
@@ -216,13 +218,13 @@ export default function QuestionCard({
 
       {/* Question card */}
       <motion.div
-        className="w-full max-w-md mx-auto rounded-3xl bg-white/[0.06] backdrop-blur-2xl border border-white/15 p-8 sm:p-10 shadow-2xl shadow-purple-950/30"
+        className="w-full max-w-md mx-auto rounded-3xl bg-white/90 backdrop-blur-xl border border-rose-100 p-8 sm:p-10 shadow-xl shadow-rose-900/5"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...softSpring, delay: 0.15 }}
       >
         <motion.h2
-          className="text-2xl sm:text-3xl font-bold text-white/90 mb-8 leading-relaxed"
+          className="text-2xl sm:text-3xl font-serif-italic font-bold text-gray-800 mb-8 leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.2 }}
@@ -240,7 +242,7 @@ export default function QuestionCard({
           {/* YES button */}
           <motion.button
             onClick={handleYes}
-            className="px-8 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 cursor-pointer shadow-lg shadow-pink-500/25 w-full sm:w-auto hover:brightness-110 transition-all"
+            className="px-8 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-lg shadow-rose-400/25 w-full sm:w-auto hover:brightness-105 transition-all"
             animate={
               question.interaction === "shrinking" && noAttempts > 0
                 ? { scale: 1 + noAttempts * 0.06 }
@@ -267,7 +269,7 @@ export default function QuestionCard({
           ) : (
             <motion.button
               onClick={handleNo}
-              className="px-6 py-3.5 rounded-2xl font-semibold text-white/80 bg-white/10 backdrop-blur-md border border-white/15 cursor-pointer select-none hover:bg-white/15 transition-all"
+              className="px-6 py-3.5 rounded-2xl font-semibold text-gray-700 bg-gray-100/90 border border-gray-200/80 cursor-pointer select-none hover:bg-gray-200/80 transition-all"
               {...buttonTap}
               animate={{ scale: noScale }}
               transition={softSpring}
@@ -285,7 +287,7 @@ export default function QuestionCard({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="text-xs sm:text-sm text-pink-300/80 font-medium mt-5"
+              className="text-xs sm:text-sm text-rose-500 font-medium mt-5"
             >
               {shrinkMsg}
             </motion.p>
@@ -336,7 +338,7 @@ function BetrayalSequence({ onReturn }: { onReturn: () => void }) {
     <motion.div
       className="flex flex-col items-center justify-center min-h-dvh px-6 text-center"
       animate={{
-        backgroundColor: isSad ? "rgba(0,0,0,0.3)" : "transparent",
+        backgroundColor: isSad ? "rgba(0,0,0,0.05)" : "transparent",
       }}
       transition={{ duration: 0.5 }}
     >
@@ -351,10 +353,10 @@ function BetrayalSequence({ onReturn }: { onReturn: () => void }) {
           }}
           exit={{ opacity: 0, y: -20 }}
           transition={softSpring}
-          className={`text-3xl sm:text-4xl font-bold ${
+          className={`text-3xl sm:text-4xl font-serif-italic font-bold ${
             isJK
-              ? "bg-gradient-to-r from-pink-400 via-rose-400 to-orange-300 bg-clip-text text-transparent"
-              : "text-white/50"
+              ? "text-rose-500 font-extrabold"
+              : "text-gray-400"
           }`}
         >
           {currentText}
