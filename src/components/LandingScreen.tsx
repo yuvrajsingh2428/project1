@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeSlideUp, buttonTap } from "@/lib/animations";
+import { buttonTap, softSpring } from "@/lib/animations";
 
 interface LandingScreenProps {
   onStart: () => void;
@@ -11,30 +11,33 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
   return (
     <motion.div
       className="flex flex-col items-center justify-center min-h-dvh px-6 text-center relative z-10"
-      initial="hidden"
-      animate="visible"
-      exit="exit"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, y: -20 }}
     >
       <motion.div
         className="mb-2"
-        variants={fadeSlideUp}
-        custom={0}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.1 }}
       >
         <span className="text-5xl sm:text-6xl">👀</span>
       </motion.div>
 
       <motion.h1
         className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-400 via-rose-400 to-orange-300 bg-clip-text text-transparent mb-4"
-        variants={fadeSlideUp}
-        custom={1}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.25 }}
       >
         Hey you...
       </motion.h1>
 
       <motion.p
         className="text-lg sm:text-xl text-white/60 mb-12 max-w-xs"
-        variants={fadeSlideUp}
-        custom={2}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.4 }}
       >
         I have a few questions for you.
       </motion.p>
@@ -42,8 +45,9 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
       <motion.button
         onClick={onStart}
         className="group relative px-8 py-4 rounded-2xl text-lg font-semibold text-white overflow-hidden cursor-pointer"
-        variants={fadeSlideUp}
-        custom={3}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.55 }}
         {...buttonTap}
       >
         {/* Gradient background */}

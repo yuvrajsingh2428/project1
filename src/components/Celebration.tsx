@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
-import { fadeSlideUp, softSpring } from "@/lib/animations";
+import { softSpring } from "@/lib/animations";
 
 interface CelebrationProps {
   onReplay: () => void;
@@ -16,23 +16,23 @@ export default function Celebration({ onReplay }: CelebrationProps) {
     if (hasRun.current) return;
     hasRun.current = true;
 
-    const duration = 4000;
+    const duration = 4500;
     const end = Date.now() + duration;
 
-    const colors = ["#f472b6", "#fb923c", "#a78bfa", "#fbbf24", "#f87171"];
+    const colors = ["#f472b6", "#fb923c", "#a78bfa", "#fbbf24", "#f87171", "#ec4899"];
 
     const frame = () => {
       confetti({
-        particleCount: 3,
+        particleCount: 4,
         angle: 60,
-        spread: 55,
+        spread: 60,
         origin: { x: 0, y: 0.7 },
         colors,
       });
       confetti({
-        particleCount: 3,
+        particleCount: 4,
         angle: 120,
-        spread: 55,
+        spread: 60,
         origin: { x: 1, y: 0.7 },
         colors,
       });
@@ -46,8 +46,8 @@ export default function Celebration({ onReplay }: CelebrationProps) {
     // Big burst
     setTimeout(() => {
       confetti({
-        particleCount: 100,
-        spread: 100,
+        particleCount: 120,
+        spread: 110,
         origin: { y: 0.6 },
         colors,
       });
@@ -57,13 +57,12 @@ export default function Celebration({ onReplay }: CelebrationProps) {
   return (
     <motion.div
       className="flex flex-col items-center justify-center min-h-dvh px-6 text-center relative z-10"
-      initial="hidden"
-      animate="visible"
-      exit="exit"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
     >
       <motion.div
         className="text-6xl sm:text-7xl mb-6"
-        variants={fadeSlideUp}
         initial={{ scale: 0, rotate: -10 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ ...softSpring, delay: 0.2 }}
@@ -72,36 +71,42 @@ export default function Celebration({ onReplay }: CelebrationProps) {
       </motion.div>
 
       <motion.h1
-        className="text-4xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-pink-400 via-rose-400 to-orange-300 bg-clip-text text-transparent mb-4"
-        variants={fadeSlideUp}
+        className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-pink-400 via-rose-400 to-orange-300 bg-clip-text text-transparent mb-3 tracking-tight"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.3 }}
       >
-        YAYYYYY ❤️
+        SUBSCRIPTION RENEWED! ❤️
       </motion.h1>
 
       <motion.p
-        className="text-xl sm:text-2xl text-white/70 mb-2"
-        variants={fadeSlideUp}
+        className="text-xl sm:text-2xl text-pink-300/90 font-medium mb-2"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.4 }}
       >
-        You said yes!
+        Best decision ever 😌❤️
       </motion.p>
 
       <motion.div
-        className="mt-8 mb-10 max-w-sm"
-        variants={fadeSlideUp}
+        className="mt-6 mb-10 max-w-sm mx-auto p-6 rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/10 shadow-xl"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.5 }}
       >
-        <p className="text-lg text-white/60 mb-3">
-          I knew you would say yes 😌❤️
+        <p className="text-base sm:text-lg text-white/90 font-medium mb-3">
+          I knew you couldn&apos;t resist me! 🥰
         </p>
-        <p className="text-base text-white/40 leading-relaxed">
-          Here&apos;s to more laughs, more memories,
-          <br />
-          and a lot more nonsense together.
+        <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+          Thank you for being my girlfriend, my best friend, and my favorite person to annoy every single day. Here&apos;s to endless laughs, memories & nonsense! 🥂✨
         </p>
       </motion.div>
 
       <motion.div
         className="flex flex-col items-center gap-4"
-        variants={fadeSlideUp}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...softSpring, delay: 0.6 }}
       >
         {/* Animated hearts */}
         <motion.div
@@ -133,11 +138,11 @@ export default function Celebration({ onReplay }: CelebrationProps) {
 
         <motion.button
           onClick={onReplay}
-          className="mt-4 px-6 py-3 rounded-xl font-semibold text-white/80 bg-white/10 backdrop-blur-sm border border-white/10 cursor-pointer"
+          className="mt-4 px-7 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500 shadow-lg shadow-pink-500/25 cursor-pointer hover:brightness-110 transition-all"
           whileTap={{ scale: 0.93 }}
           whileHover={{ scale: 1.04 }}
         >
-          Replay ❤️
+          Replay Experience ❤️
         </motion.button>
       </motion.div>
     </motion.div>

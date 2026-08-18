@@ -74,7 +74,6 @@ export const cardVariants: Variants = {
 export const buttonTap = {
   whileTap: { scale: 0.93 },
   whileHover: { scale: 1.04 },
-  transition: springTransition,
 };
 
 export function getRandomPosition(

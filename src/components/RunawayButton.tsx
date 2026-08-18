@@ -2,121 +2,174 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { buttonTap, springTransition } from "@/lib/animations";
 
 interface RunawayButtonProps {
   label: string;
   funnyMessages: string[];
   onGiveUp?: () => void;
+  onInteract?: () => void;
 }
 
 export default function RunawayButton({
   label,
   funnyMessages,
-  onGiveUp,
+  onInteract,
 }: RunawayButtonProps) {
   const [attempts, setAttempts] = useState(0);
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   const [message, setMessage] = useState("");
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
-  const moveButton = useCallback(() => {
-    const btn = buttonRef.current;
-    if (!btn) return;
+  // Calculate runaway coordinates that keep the button strictly inside the viewport
+  const calculateRunawayPos = useCallback(
+    (pointerX?: number, pointerY?: number) => {
+      const btn = buttonRef.current;
+      if (typeof window === "undefined") return { x: 100, y: 100 };
 
-    const btnRect = btn.getBoundingClientRect();
-    const padding = 20;
-    const maxX = window.innerWidth - btnRect.width - padding;
-    const maxY = window.innerHeight - btnRect.height - padding;
+      const btnWidth = btn ? btn.offsetWidth : 120;
+      const btnHeight = btn ? btn.offsetHeight : 48;
+      const padding = 24;
 
-    const newX = padding + Math.random() * Math.max(0, maxX - padding);
-    const newY = padding + Math.random() * Math.max(0, maxY - padding);
+      const minX = padding;
+      const maxX = window.innerWidth - btnWidth - padding;
+      const minY = padding;
+      const maxY = window.innerHeight - btnHeight - padding;
 
-    setPosition({ x: newX, y: newY });
-  }, []);
+      const currentX = position ? position.x : (window.innerWidth - btnWidth) / 2 + 100;
+      const currentY = position ? position.y : (window.innerHeight - btnHeight) / 2;
 
-  const handleInteraction = useCallback(
-    (e: React.PointerEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
+      let targetX: number;
+      let targetY: number;
 
-      const newAttempts = attempts + 1;
-      setAttempts(newAttempts);
+      if (pointerX !== undefined && pointerY !== undefined) {
+        const deltaX = currentX + btnWidth / 2 - pointerX;
+        const deltaY = currentY + btnHeight / 2 - pointerY;
 
-      moveButton();
+        const distance = Math.hypot(deltaX, deltaY) || 1;
+        const pushDistance = Math.min(220 + attempts * 25, Math.min(window.innerWidth, window.innerHeight) * 0.4);
 
-      if (funnyMessages.length > 0) {
-        const msgIndex = Math.min(newAttempts - 1, funnyMessages.length - 1);
-        setMessage(funnyMessages[msgIndex]);
+        let newX = currentX + (deltaX / distance) * pushDistance;
+        let newY = currentY + (deltaY / distance) * pushDistance;
+
+        if (newX < minX || newX > maxX || newY < minY || newY > maxY) {
+          newX = minX + Math.random() * Math.max(0, maxX - minX);
+          newY = minY + Math.random() * Math.max(0, maxY - minY);
+
+          if (Math.hypot(newX - pointerX, newY - pointerY) < 150) {
+            newX = pointerX < window.innerWidth / 2 ? maxX : minX;
+            newY = pointerY < window.innerHeight / 2 ? maxY : minY;
+          }
+        }
+
+        targetX = Math.max(minX, Math.min(maxX, newX));
+        targetY = Math.max(minY, Math.min(maxY, newY));
+      } else {
+        targetX = minX + Math.random() * Math.max(0, maxX - minX);
+        targetY = minY + Math.random() * Math.max(0, maxY - minY);
       }
 
-      if (onGiveUp && newAttempts >= funnyMessages.length) {
-        // After all messages shown, let them keep trying but it stays funny
-      }
+      return { x: targetX, y: targetY };
     },
-    [attempts, funnyMessages, moveButton, onGiveUp]
+    [position, attempts]
   );
 
-  // Touch start prevention
+  const handleRunaway = useCallback(
+    (clientX?: number, clientY?: number) => {
+      const newPos = calculateRunawayPos(clientX, clientY);
+      setPosition(newPos);
+
+      const nextAttempts = attempts + 1;
+      setAttempts(nextAttempts);
+
+      if (funnyMessages && funnyMessages.length > 0) {
+        const msgIdx = Math.min(nextAttempts - 1, funnyMessages.length - 1);
+        setMessage(funnyMessages[msgIdx]);
+      }
+
+      if (onInteract) {
+        onInteract();
+      }
+    },
+    [calculateRunawayPos, attempts, funnyMessages, onInteract]
+  );
+
+  // Proximity detection for desktop mouse movement
   useEffect(() => {
-    const btn = buttonRef.current;
-    if (!btn) return;
-    const prevent = (e: TouchEvent) => {
-      if (position) {
-        e.preventDefault();
+    const handleMouseMove = (e: MouseEvent) => {
+      const btn = buttonRef.current;
+      if (!btn) return;
+
+      const rect = btn.getBoundingClientRect();
+      const btnCenterX = rect.left + rect.width / 2;
+      const btnCenterY = rect.top + rect.height / 2;
+
+      const dist = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
+
+      if (dist < 110) {
+        handleRunaway(e.clientX, e.clientY);
       }
     };
-    btn.addEventListener("touchstart", prevent, { passive: false });
-    return () => btn.removeEventListener("touchstart", prevent);
-  }, [position]);
+
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [handleRunaway]);
 
   const isAbsolute = position !== null;
 
   return (
-    <>
-      {/* Message display */}
+    <div className="flex flex-col items-center justify-center">
+      <motion.button
+        ref={buttonRef}
+        onPointerDown={(e) => {
+          e.preventDefault();
+          handleRunaway(e.clientX, e.clientY);
+        }}
+        onTouchStart={(e) => {
+          e.preventDefault();
+          const touch = e.touches[0];
+          if (touch) {
+            handleRunaway(touch.clientX, touch.clientY);
+          }
+        }}
+        className="relative px-7 py-3.5 rounded-2xl font-bold text-white/90 bg-white/10 backdrop-blur-md border border-white/20 shadow-lg cursor-pointer select-none touch-none overflow-hidden group"
+        style={
+          isAbsolute
+            ? { position: "fixed", top: 0, left: 0, zIndex: 50 }
+            : {}
+        }
+        animate={
+          isAbsolute
+            ? { x: position.x, y: position.y }
+            : {}
+        }
+        transition={{
+          type: "spring",
+          stiffness: Math.min(450, 250 + attempts * 30),
+          damping: 22,
+          mass: 0.8,
+        }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.92 }}
+      >
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-rose-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        <span className="relative z-10 flex items-center gap-1.5 text-base">
+          {label}
+        </span>
+      </motion.button>
+
       <AnimatePresence mode="wait">
         {message && (
           <motion.p
             key={message}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10 }}
-            className="text-sm text-white/50 mt-3 text-center"
+            className="text-xs sm:text-sm text-pink-300/80 font-medium mt-3 text-center px-4"
           >
             {message}
           </motion.p>
         )}
       </AnimatePresence>
-
-      {/* Container for the runaway button */}
-      <div ref={containerRef}>
-        <motion.button
-          ref={buttonRef}
-          onPointerEnter={handleInteraction}
-          onPointerDown={handleInteraction}
-          className="px-6 py-3 rounded-xl font-semibold text-white/80 bg-white/10 backdrop-blur-sm border border-white/10 cursor-pointer select-none touch-none"
-          style={
-            isAbsolute
-              ? { position: "fixed", zIndex: 50 }
-              : {}
-          }
-          animate={
-            isAbsolute
-              ? { x: position.x, y: position.y }
-              : {}
-          }
-          transition={{
-            ...springTransition,
-            stiffness: 200 + attempts * 30,
-            damping: 15,
-          }}
-          {...buttonTap}
-        >
-          {label}
-        </motion.button>
-      </div>
-    </>
+    </div>
   );
 }

@@ -19,16 +19,18 @@ export default function QuestionEngine({ onReplay }: QuestionEngineProps) {
   const [phase, setPhase] = useState<Phase>("questions");
 
   const handleQuestionComplete = useCallback(() => {
-    if (currentIndex < questions.length - 1) {
-      setCurrentIndex((prev) => prev + 1);
-    } else {
-      // All questions done, transition to final
-      setPhase("finalIntro");
-    }
-  }, [currentIndex]);
+    setCurrentIndex((prevIndex) => {
+      if (prevIndex < questions.length - 1) {
+        return prevIndex + 1;
+      } else {
+        setPhase("finalIntro");
+        return prevIndex;
+      }
+    });
+  }, []);
 
   const handleYes = useCallback(() => {
-    // Any YES-specific analytics or tracking can go here
+    // Tracking/Analytics hook if needed
   }, []);
 
   return (
