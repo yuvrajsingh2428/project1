@@ -59,15 +59,22 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
 
   return (
     <motion.div
-      className="flex flex-col items-center justify-center min-h-dvh px-6 text-center relative z-10"
+      className="flex flex-col items-center justify-center min-h-dvh px-4 sm:px-6 text-center relative z-10 py-10"
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={softSpring}
     >
-      <motion.div className="w-full max-w-md mx-auto rounded-3xl bg-white/90 backdrop-blur-xl border border-rose-100 p-8 sm:p-10 shadow-xl shadow-rose-900/5 relative overflow-hidden">
+      <motion.div className="w-full max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-[2.5rem] bg-white/95 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 pt-10 pb-9 px-6 sm:px-10 shadow-[0_25px_60px_-15px_rgba(231,111,113,0.25)] relative preserve-3d">
         {/* Glow effect */}
-        <div className={`absolute -inset-1 rounded-3xl bg-gradient-to-r ${isAlert ? "from-red-200/50 via-rose-200/50 to-orange-200/50" : "from-rose-100/50 via-pink-100/50 to-amber-100/50"} opacity-70 blur-xl pointer-events-none transition-colors duration-500`} />
+        <div className={`absolute -inset-1 rounded-[2.5rem] bg-gradient-to-r ${isAlert ? "from-red-200/50 via-rose-200/50 to-orange-200/50" : "from-rose-100/50 via-pink-100/50 to-amber-100/50"} opacity-70 blur-xl pointer-events-none transition-colors duration-500`} />
+
+        {/* Floating Tape Badge */}
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
+          <span className="text-[11px] uppercase font-extrabold text-rose-800 tracking-wider">
+            🚨 LOVE SCANNER
+          </span>
+        </div>
 
         {/* Animated Icon */}
         <motion.div
@@ -75,12 +82,12 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
           initial={{ scale: 0, rotate: -15 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={softSpring}
-          className="text-5xl sm:text-6xl mb-6 relative z-10"
+          className="text-5xl sm:text-6xl mb-6 relative z-10 mt-2"
         >
           {step?.icon}
         </motion.div>
 
-        {/* Step text */}
+        {/* Step text — Unclipped & Padded */}
         <AnimatePresence mode="wait">
           <motion.h3
             key={currentStep}
@@ -88,11 +95,11 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={softSpring}
-            className={`text-xl sm:text-2xl font-serif-italic font-bold leading-relaxed mb-6 relative z-10 ${
+            className={`text-xl sm:text-2xl md:text-3xl font-serif-italic font-extrabold leading-normal mb-6 relative z-10 break-words px-2 ${
               isAlert
-                ? "text-rose-500 font-extrabold"
+                ? "text-rose-500"
                 : isFinalResult
-                ? "text-rose-600 font-extrabold"
+                ? "text-rose-600"
                 : "text-gray-800"
             }`}
           >
@@ -102,7 +109,7 @@ export default function FakeAnalysis({ onComplete }: FakeAnalysisProps) {
 
         {/* Progress Bar */}
         {!isFinalResult && (
-          <div className="w-full h-3 bg-rose-50 rounded-full overflow-hidden p-0.5 border border-rose-100 relative z-10">
+          <div className="w-full h-3.5 bg-rose-50 rounded-full overflow-hidden p-0.5 border border-rose-100 relative z-10 shadow-inner">
             <motion.div
               className={`h-full rounded-full ${
                 isAlert

@@ -86,7 +86,7 @@ export default function QuestionCard({
   if (showSuccess) {
     return (
       <motion.div
-        className="flex flex-col items-center justify-center min-h-dvh px-6"
+        className="flex flex-col items-center justify-center min-h-dvh px-6 text-center"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={softSpring}
@@ -139,39 +139,39 @@ export default function QuestionCard({
 
     return (
       <motion.div
-        className="flex flex-col items-center justify-center min-h-dvh px-6 text-center relative z-10"
+        className="flex flex-col items-center justify-center min-h-dvh px-4 sm:px-6 text-center relative z-10 py-10"
         key={`sure-${noAttempts}`}
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={softSpring}
       >
-        <motion.div className="w-full max-w-md mx-auto rounded-[2.5rem] bg-white/90 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 p-8 sm:p-10 shadow-[0_22px_60px_-15px_rgba(231,111,113,0.25)] relative overflow-hidden">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-rose-200/70 border border-rose-300/40 rounded-sm transform rotate-1 backdrop-blur-sm shadow-sm flex items-center justify-center">
-            <span className="text-[10px] uppercase font-bold text-rose-700 tracking-wider">
+        <motion.div className="w-full max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-[2.5rem] bg-white/95 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 pt-10 pb-9 px-6 sm:px-10 shadow-[0_25px_60px_-15px_rgba(231,111,113,0.25)] relative preserve-3d">
+          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
+            <span className="text-[11px] uppercase font-extrabold text-rose-800 tracking-wider">
               👀 ARE YOU SURE?
             </span>
           </div>
 
-          <motion.p
-            className="text-2xl sm:text-3xl font-serif-italic text-gray-800 font-bold mt-2 mb-8 leading-relaxed"
+          <motion.h2
+            className="text-2xl sm:text-3xl md:text-4xl font-serif-italic font-extrabold text-gray-800 mt-2 mb-8 leading-normal break-words px-2 relative z-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
             {currentMsg}
-          </motion.p>
+          </motion.h2>
 
           {!isLast && (
-            <div className="flex gap-4 items-center justify-center">
+            <div className="flex gap-4 items-center justify-center relative z-10">
               <motion.button
                 onClick={handleYes}
-                className="px-8 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-lg shadow-rose-400/30"
+                className="px-8 py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 cursor-pointer shadow-lg shadow-rose-400/30 border-b-4 border-rose-600/40 active:border-b-0 active:translate-y-1 transition-all"
                 {...buttonTap}
               >
                 {question.yesLabel || "YES ❤️"}
               </motion.button>
               <motion.button
                 onClick={handleNo}
-                className="px-6 py-3.5 rounded-2xl font-semibold text-gray-700 bg-gray-100/90 border border-gray-200/80 cursor-pointer"
+                className="px-6 py-3.5 rounded-2xl font-semibold text-gray-700 bg-gray-100/90 border border-gray-200/80 border-b-4 border-gray-300/80 cursor-pointer active:border-b-0 active:translate-y-1 transition-all"
                 {...buttonTap}
               >
                 {question.noLabel || "NO"}
@@ -203,7 +203,7 @@ export default function QuestionCard({
 
   return (
     <motion.div
-      className="flex flex-col items-center justify-center min-h-dvh px-6 text-center relative z-10"
+      className="flex flex-col items-center justify-center min-h-dvh px-4 sm:px-6 text-center relative z-10 py-10"
       initial={{ opacity: 0, y: 40, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -30, scale: 0.95 }}
@@ -213,7 +213,7 @@ export default function QuestionCard({
       {/* Progress pill */}
       {!isFinal && (
         <motion.div
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-rose-100/80 border border-rose-200/60 text-rose-600 text-xs sm:text-sm font-bold mb-6 shadow-sm"
+          className="inline-flex items-center gap-1.5 px-4.5 py-1.5 rounded-full bg-rose-100/90 border border-rose-200/70 text-rose-700 text-xs sm:text-sm font-extrabold mb-6 shadow-sm"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.1 }}
@@ -222,26 +222,24 @@ export default function QuestionCard({
         </motion.div>
       )}
 
-      {/* Proper Floating Card */}
+      {/* 3D Elevated Card — Unclipped Headings & Layered Shadows */}
       <motion.div
-        className="w-full max-w-md mx-auto rounded-[2.5rem] bg-white/90 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 p-8 sm:p-10 shadow-[0_22px_60px_-15px_rgba(231,111,113,0.25)] relative overflow-hidden"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
+        className="w-full max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-[2.5rem] bg-white/95 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 pt-10 pb-9 px-6 sm:px-10 shadow-[0_25px_60px_-15px_rgba(231,111,113,0.25)] relative preserve-3d"
+        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        whileHover={{ scale: 1.015, rotateY: 1, rotateX: -1 }}
         transition={{ ...softSpring, delay: 0.15 }}
       >
-        {/* Decorative Tape Accent */}
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-rose-200/70 border border-rose-300/40 rounded-sm transform -rotate-1 backdrop-blur-sm shadow-sm flex items-center justify-center">
-          <span className="text-[10px] uppercase font-bold text-rose-700 tracking-wider">
+        {/* Decorative Washi Tape Badge */}
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform -rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
+          <span className="text-[11px] uppercase font-extrabold text-rose-800 tracking-wider">
             {isFinal ? "💖 FINAL QUESTION" : `💌 NOTE #${questionNumber}`}
           </span>
         </div>
 
-        {/* Glossy Card Sheen Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-transparent pointer-events-none" />
-
-        {/* Question Text */}
+        {/* Question Text — Completely Unclipped with Generous Line-Height & Padding */}
         <motion.h2
-          className="text-2xl sm:text-3xl font-serif-italic font-extrabold text-gray-800 mt-2 mb-8 leading-relaxed relative z-10"
+          className="text-2xl sm:text-3xl md:text-4xl font-serif-italic font-extrabold text-gray-800 mt-2 mb-8 leading-normal break-words px-2 relative z-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.2 }}
@@ -256,10 +254,10 @@ export default function QuestionCard({
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.25 }}
         >
-          {/* YES button */}
+          {/* YES 3D Button */}
           <motion.button
             onClick={handleYes}
-            className="px-8 py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-lg shadow-rose-400/35 w-full sm:w-auto hover:brightness-105 transition-all"
+            className="group relative px-9 py-4 rounded-2xl font-extrabold text-white cursor-pointer shadow-xl shadow-rose-400/35 border-b-4 border-rose-600/40 active:border-b-0 active:translate-y-1 transition-all w-full sm:w-auto overflow-hidden"
             animate={
               question.interaction === "shrinking" && noAttempts > 0
                 ? { scale: 1 + noAttempts * 0.06 }
@@ -267,10 +265,14 @@ export default function QuestionCard({
             }
             {...buttonTap}
           >
-            {question.yesLabel || "YES ❤️"}
+            <div className="absolute inset-0 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 rounded-2xl" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+            <span className="relative z-10 drop-shadow">
+              {question.yesLabel || "YES ❤️"}
+            </span>
           </motion.button>
 
-          {/* NO button */}
+          {/* NO Button */}
           {isRunaway ? (
             <RunawayButton
               label={question.noLabel || "NO"}
@@ -286,7 +288,7 @@ export default function QuestionCard({
           ) : (
             <motion.button
               onClick={handleNo}
-              className="px-6 py-3.5 rounded-2xl font-semibold text-gray-700 bg-gray-100/90 border border-gray-200/80 cursor-pointer select-none hover:bg-gray-200/80 transition-all"
+              className="px-7 py-3.5 rounded-2xl font-semibold text-gray-700 bg-gray-100/90 border border-gray-200/80 border-b-4 border-gray-300/80 cursor-pointer select-none active:border-b-0 active:translate-y-1 transition-all"
               {...buttonTap}
               animate={{ scale: noScale }}
               transition={softSpring}
@@ -304,7 +306,7 @@ export default function QuestionCard({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="text-xs sm:text-sm text-rose-500 font-semibold mt-5 relative z-10"
+              className="text-xs sm:text-sm text-rose-600 font-extrabold mt-6 relative z-10"
             >
               {shrinkMsg}
             </motion.p>

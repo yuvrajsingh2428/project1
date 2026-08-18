@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
-import { softSpring } from "@/lib/animations";
+import { softSpring, buttonTap } from "@/lib/animations";
 
 interface CelebrationProps {
   onReplay: () => void;
@@ -56,27 +56,25 @@ export default function Celebration({ onReplay }: CelebrationProps) {
 
   return (
     <motion.div
-      className="flex flex-col items-center justify-center min-h-dvh px-6 text-center relative z-10"
+      className="flex flex-col items-center justify-center min-h-dvh px-4 sm:px-6 text-center relative z-10 py-10"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      {/* Celebration Card */}
+      {/* 3D Celebration Card */}
       <motion.div
-        className="w-full max-w-sm sm:max-w-md mx-auto rounded-[2.5rem] bg-white/90 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 p-8 sm:p-10 shadow-[0_22px_60px_-15px_rgba(231,111,113,0.25)] relative overflow-hidden"
+        className="w-full max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-[2.5rem] bg-white/95 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 pt-10 pb-9 px-6 sm:px-10 shadow-[0_25px_60px_-15px_rgba(231,111,113,0.25)] relative preserve-3d"
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
+        whileHover={{ scale: 1.015, rotateY: 1 }}
         transition={{ ...softSpring, delay: 0.15 }}
       >
-        {/* Decorative Tape Accent */}
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-32 h-7 bg-rose-200/80 border border-rose-300/40 rounded-sm transform rotate-1 backdrop-blur-sm shadow-sm flex items-center justify-center">
-          <span className="text-[10px] uppercase font-bold text-rose-700 tracking-wider">
+        {/* Decorative Washi Tape Accent */}
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
+          <span className="text-[11px] uppercase font-extrabold text-rose-800 tracking-wider">
             🎉 FOREVER TOGETHER
           </span>
         </div>
-
-        {/* Glossy Sheen Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-transparent pointer-events-none" />
 
         <motion.div
           className="text-6xl sm:text-7xl mb-4 mt-2 relative z-10"
@@ -87,8 +85,9 @@ export default function Celebration({ onReplay }: CelebrationProps) {
           🎉
         </motion.div>
 
+        {/* Heading — Unclipped & Padded */}
         <motion.h1
-          className="text-3xl sm:text-4xl font-serif-italic font-extrabold text-rose-500 mb-3 tracking-tight relative z-10"
+          className="text-3xl sm:text-4xl md:text-5xl font-serif-italic font-extrabold text-rose-500 mb-3 leading-normal tracking-tight relative z-10 break-words px-2"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.3 }}
@@ -97,7 +96,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
         </motion.h1>
 
         <motion.p
-          className="text-lg sm:text-xl text-rose-400 font-bold mb-4 relative z-10"
+          className="text-lg sm:text-xl text-rose-400 font-extrabold mb-4 relative z-10"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.4 }}
@@ -106,15 +105,15 @@ export default function Celebration({ onReplay }: CelebrationProps) {
         </motion.p>
 
         <motion.div
-          className="mt-4 mb-6 p-5 rounded-2xl bg-rose-50/70 border border-rose-100 relative z-10"
+          className="mt-4 mb-6 p-5 rounded-2xl bg-rose-50/80 border border-rose-100 relative z-10 shadow-sm"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.5 }}
         >
-          <p className="text-base font-bold text-gray-800 mb-2">
+          <p className="text-base font-extrabold text-gray-800 mb-2">
             I knew you couldn&apos;t resist me! 🥰
           </p>
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
             Thank you for being my girlfriend, my best friend, and my favorite person to annoy every single day. Here&apos;s to endless laughs, memories & nonsense! 🥂✨
           </p>
         </motion.div>
@@ -155,9 +154,8 @@ export default function Celebration({ onReplay }: CelebrationProps) {
 
           <motion.button
             onClick={onReplay}
-            className="mt-2 px-8 py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 shadow-lg shadow-rose-400/30 cursor-pointer hover:brightness-105 transition-all"
-            whileTap={{ scale: 0.93 }}
-            whileHover={{ scale: 1.04 }}
+            className="mt-2 px-9 py-4 rounded-2xl font-extrabold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 shadow-xl shadow-rose-400/35 border-b-4 border-rose-600/40 active:border-b-0 active:translate-y-1 transition-all cursor-pointer"
+            {...buttonTap}
           >
             Replay Experience ❤️
           </motion.button>

@@ -25,6 +25,7 @@ body {
   font-family: var(--font-sans);
   overflow-x: hidden;
   min-height: 100dvh;
+  perspective: 1000px;
 }
 
 /* Soft warm romantic radial background glows */
@@ -80,6 +81,15 @@ body::before {
 ::-webkit-scrollbar-thumb {
   background: rgba(231, 111, 113, 0.3);
   border-radius: 999px;
+}
+
+/* 3D Perspective Card Container Helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
 html,

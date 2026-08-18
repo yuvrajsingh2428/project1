@@ -131,7 +131,7 @@ export default function RunawayButton({
             handleRunaway(touch.clientX, touch.clientY);
           }
         }}
-        className="relative px-7 py-3.5 rounded-2xl font-bold text-gray-700 bg-white/90 backdrop-blur-md border border-rose-200/80 shadow-md hover:border-rose-300 cursor-pointer select-none touch-none overflow-hidden group"
+        className="relative px-7 py-3.5 rounded-2xl font-bold text-gray-700 bg-white/95 backdrop-blur-md border border-rose-200/80 border-b-4 border-rose-300/80 shadow-lg hover:border-rose-300 cursor-pointer select-none touch-none overflow-hidden group active:border-b-0 active:translate-y-1 transition-all"
         style={
           isAbsolute
             ? { position: "fixed", top: 0, left: 0, zIndex: 50 }
@@ -152,7 +152,7 @@ export default function RunawayButton({
         whileTap={{ scale: 0.92 }}
       >
         <div className="absolute inset-0 rounded-2xl bg-rose-100/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-        <span className="relative z-10 flex items-center gap-1.5 text-base">
+        <span className="relative z-10 flex items-center gap-1.5 text-base font-extrabold">
           {label}
         </span>
       </motion.button>
@@ -164,7 +164,7 @@ export default function RunawayButton({
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10 }}
-            className="text-xs sm:text-sm text-rose-500 font-medium mt-3 text-center px-4"
+            className="text-xs sm:text-sm text-rose-600 font-extrabold mt-3 text-center px-4"
           >
             {message}
           </motion.p>
