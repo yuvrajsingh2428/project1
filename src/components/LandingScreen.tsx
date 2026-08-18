@@ -15,36 +15,36 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, y: -20 }}
     >
-      {/* Cute pill badge */}
+      {/* Proper Floating Card Container */}
       <motion.div
-        className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/80 border border-rose-200/60 text-rose-600 text-xs sm:text-sm font-medium mb-6 shadow-sm"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...softSpring, delay: 0.1 }}
+        className="w-full max-w-sm sm:max-w-md mx-auto rounded-[2.5rem] bg-white/90 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 p-8 sm:p-10 shadow-[0_22px_60px_-15px_rgba(231,111,113,0.25)] relative overflow-hidden"
+        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ ...softSpring, delay: 0.15 }}
       >
-        <span>✨</span>
-        <span>A little surprise for you</span>
-        <span>✨</span>
-      </motion.div>
+        {/* Decorative Washi Tape Accent */}
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-rose-200/70 border border-rose-300/40 rounded-sm transform -rotate-2 backdrop-blur-sm shadow-sm flex items-center justify-center">
+          <span className="text-[10px] uppercase font-bold text-rose-700 tracking-wider">
+            💌 FOR MY GIRL
+          </span>
+        </div>
 
-      {/* Main card */}
-      <motion.div
-        className="w-full max-w-sm sm:max-w-md mx-auto rounded-3xl bg-white/80 backdrop-blur-xl border border-rose-100 p-8 sm:p-10 shadow-xl shadow-rose-900/5 relative overflow-hidden"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...softSpring, delay: 0.2 }}
-      >
+        {/* Card Glossy Sheen Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-transparent pointer-events-none" />
+
+        {/* Emoji Icon Header */}
         <motion.div
-          className="mb-4"
+          className="mb-4 mt-2 relative z-10"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ ...softSpring, delay: 0.3 }}
         >
-          <span className="text-5xl sm:text-6xl">👀❤️</span>
+          <span className="text-5xl sm:text-6xl inline-block drop-shadow-md">👀❤️</span>
         </motion.div>
 
+        {/* Question Title */}
         <motion.h1
-          className="text-3xl sm:text-4xl md:text-5xl font-serif-italic font-bold text-gray-800 mb-3 leading-tight"
+          className="text-3xl sm:text-4xl md:text-5xl font-serif-italic font-extrabold text-gray-800 mb-3 leading-tight relative z-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.4 }}
@@ -52,8 +52,9 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
           Hey you...
         </motion.h1>
 
+        {/* Subtitle */}
         <motion.p
-          className="text-base sm:text-lg text-gray-600 mb-8 max-w-xs mx-auto leading-relaxed"
+          className="text-base sm:text-lg text-gray-600 mb-8 max-w-xs mx-auto leading-relaxed relative z-10 font-medium"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.5 }}
@@ -61,22 +62,23 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
           I have a few very important questions for you.
         </motion.p>
 
+        {/* CTA Button */}
         <motion.button
           onClick={onStart}
-          className="group relative w-full sm:w-auto px-9 py-4 rounded-2xl text-base sm:text-lg font-bold text-white overflow-hidden cursor-pointer shadow-lg shadow-rose-400/30 transition-all hover:shadow-xl hover:shadow-rose-400/40"
+          className="group relative w-full sm:w-auto px-9 py-4 rounded-2xl text-base sm:text-lg font-extrabold text-white overflow-hidden cursor-pointer shadow-lg shadow-rose-400/35 transition-all hover:shadow-xl hover:shadow-rose-400/50 relative z-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.6 }}
           {...buttonTap}
         >
-          {/* Soft warm gradient */}
+          {/* Gradient fill */}
           <div className="absolute inset-0 bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 rounded-2xl" />
-          {/* Subtle shine line */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+          {/* Shine animation */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
           <span className="relative z-10 flex items-center justify-center gap-2">
             Let&apos;s go
             <motion.span
-              animate={{ x: [0, 4, 0] }}
+              animate={{ x: [0, 5, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
             >
               →

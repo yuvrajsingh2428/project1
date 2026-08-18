@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { AnimatePresence } from "framer-motion";
 import LandingScreen from "@/components/LandingScreen";
 import QuestionEngine from "@/components/QuestionEngine";
-import FloatingHearts from "@/components/FloatingHearts";
+import AnimatedBackground from "@/components/AnimatedBackground";
 
 type Screen = "landing" | "questions";
 
@@ -23,7 +23,7 @@ export default function Home() {
 
   return (
     <main className="relative flex-1">
-      <FloatingHearts intensity={screen === "landing" ? 1 : 0.5} />
+      <AnimatedBackground />
 
       <AnimatePresence mode="wait">
         {screen === "landing" && (

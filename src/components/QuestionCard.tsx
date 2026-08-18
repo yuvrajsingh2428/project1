@@ -92,17 +92,17 @@ export default function QuestionCard({
         transition={softSpring}
       >
         <motion.div
-          className="text-6xl"
+          className="text-6xl sm:text-7xl"
           animate={{
-            scale: [1, 1.3, 1],
-            rotate: [0, 10, -10, 0],
+            scale: [1, 1.35, 1],
+            rotate: [0, 12, -12, 0],
           }}
           transition={{ duration: 0.8 }}
         >
           💖
         </motion.div>
         <motion.p
-          className="text-xl sm:text-2xl text-rose-500 mt-4 font-serif-italic font-bold"
+          className="text-2xl sm:text-3xl text-rose-500 mt-4 font-serif-italic font-extrabold"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -145,9 +145,15 @@ export default function QuestionCard({
         animate={{ opacity: 1, scale: 1 }}
         transition={softSpring}
       >
-        <motion.div className="w-full max-w-md mx-auto rounded-3xl bg-white/90 backdrop-blur-xl border border-rose-100 p-8 sm:p-10 shadow-xl shadow-rose-900/5">
+        <motion.div className="w-full max-w-md mx-auto rounded-[2.5rem] bg-white/90 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 p-8 sm:p-10 shadow-[0_22px_60px_-15px_rgba(231,111,113,0.25)] relative overflow-hidden">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-rose-200/70 border border-rose-300/40 rounded-sm transform rotate-1 backdrop-blur-sm shadow-sm flex items-center justify-center">
+            <span className="text-[10px] uppercase font-bold text-rose-700 tracking-wider">
+              👀 ARE YOU SURE?
+            </span>
+          </div>
+
           <motion.p
-            className="text-2xl sm:text-3xl font-serif-italic text-gray-800 font-bold mb-8 leading-relaxed"
+            className="text-2xl sm:text-3xl font-serif-italic text-gray-800 font-bold mt-2 mb-8 leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
@@ -158,14 +164,14 @@ export default function QuestionCard({
             <div className="flex gap-4 items-center justify-center">
               <motion.button
                 onClick={handleYes}
-                className="px-7 py-3 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-md shadow-rose-400/25"
+                className="px-8 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-lg shadow-rose-400/30"
                 {...buttonTap}
               >
                 {question.yesLabel || "YES ❤️"}
               </motion.button>
               <motion.button
                 onClick={handleNo}
-                className="px-6 py-3 rounded-2xl font-semibold text-gray-700 bg-gray-100 border border-gray-200 cursor-pointer"
+                className="px-6 py-3.5 rounded-2xl font-semibold text-gray-700 bg-gray-100/90 border border-gray-200/80 cursor-pointer"
                 {...buttonTap}
               >
                 {question.noLabel || "NO"}
@@ -204,27 +210,38 @@ export default function QuestionCard({
       transition={softSpring}
       key={question.id}
     >
-      {/* Progress */}
+      {/* Progress pill */}
       {!isFinal && (
-        <motion.p
-          className="text-xs sm:text-sm text-rose-500/80 mb-6 tracking-widest uppercase font-bold"
+        <motion.div
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-rose-100/80 border border-rose-200/60 text-rose-600 text-xs sm:text-sm font-bold mb-6 shadow-sm"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.1 }}
         >
-          Question {questionNumber} of {totalQuestions}
-        </motion.p>
+          <span>Question {questionNumber} of {totalQuestions}</span>
+        </motion.div>
       )}
 
-      {/* Question card */}
+      {/* Proper Floating Card */}
       <motion.div
-        className="w-full max-w-md mx-auto rounded-3xl bg-white/90 backdrop-blur-xl border border-rose-100 p-8 sm:p-10 shadow-xl shadow-rose-900/5"
+        className="w-full max-w-md mx-auto rounded-[2.5rem] bg-white/90 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 p-8 sm:p-10 shadow-[0_22px_60px_-15px_rgba(231,111,113,0.25)] relative overflow-hidden"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...softSpring, delay: 0.15 }}
       >
+        {/* Decorative Tape Accent */}
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-rose-200/70 border border-rose-300/40 rounded-sm transform -rotate-1 backdrop-blur-sm shadow-sm flex items-center justify-center">
+          <span className="text-[10px] uppercase font-bold text-rose-700 tracking-wider">
+            {isFinal ? "💖 FINAL QUESTION" : `💌 NOTE #${questionNumber}`}
+          </span>
+        </div>
+
+        {/* Glossy Card Sheen Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-transparent pointer-events-none" />
+
+        {/* Question Text */}
         <motion.h2
-          className="text-2xl sm:text-3xl font-serif-italic font-bold text-gray-800 mb-8 leading-relaxed"
+          className="text-2xl sm:text-3xl font-serif-italic font-extrabold text-gray-800 mt-2 mb-8 leading-relaxed relative z-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.2 }}
@@ -234,7 +251,7 @@ export default function QuestionCard({
 
         {/* Buttons */}
         <motion.div
-          className="flex flex-col sm:flex-row gap-4 items-center justify-center"
+          className="flex flex-col sm:flex-row gap-4 items-center justify-center relative z-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.25 }}
@@ -242,7 +259,7 @@ export default function QuestionCard({
           {/* YES button */}
           <motion.button
             onClick={handleYes}
-            className="px-8 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-lg shadow-rose-400/25 w-full sm:w-auto hover:brightness-105 transition-all"
+            className="px-8 py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-rose-400 via-pink-400 to-amber-400 cursor-pointer shadow-lg shadow-rose-400/35 w-full sm:w-auto hover:brightness-105 transition-all"
             animate={
               question.interaction === "shrinking" && noAttempts > 0
                 ? { scale: 1 + noAttempts * 0.06 }
@@ -287,7 +304,7 @@ export default function QuestionCard({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="text-xs sm:text-sm text-rose-500 font-medium mt-5"
+              className="text-xs sm:text-sm text-rose-500 font-semibold mt-5 relative z-10"
             >
               {shrinkMsg}
             </motion.p>
