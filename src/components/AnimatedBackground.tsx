@@ -52,13 +52,14 @@ export default function AnimatedBackground() {
         }}
       />
 
-      {/* Drifting background floating mini icons */}
+      {/* Drifting background floating mini icons (including Coco 🐶🐾) */}
       {[
-        { emoji: "🌸", left: "10%", delay: 0, duration: 16 },
-        { emoji: "✨", left: "25%", delay: 4, duration: 18 },
-        { emoji: "💖", left: "45%", delay: 2, duration: 20 },
-        { emoji: "💕", left: "68%", delay: 6, duration: 17 },
-        { emoji: "🌸", left: "85%", delay: 1, duration: 19 },
+        { emoji: "🐶", left: "8%", delay: 0, duration: 16 },
+        { emoji: "✨", left: "22%", delay: 4, duration: 18 },
+        { emoji: "💖", left: "40%", delay: 2, duration: 20 },
+        { emoji: "🐾", left: "58%", delay: 5, duration: 17 },
+        { emoji: "🌸", left: "75%", delay: 1, duration: 19 },
+        { emoji: "🐶", left: "88%", delay: 3, duration: 21 },
       ].map((item, i) => (
         <motion.div
           key={i}

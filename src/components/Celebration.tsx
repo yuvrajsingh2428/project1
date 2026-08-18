@@ -70,9 +70,9 @@ export default function Celebration({ onReplay }: CelebrationProps) {
         transition={{ ...softSpring, delay: 0.15 }}
       >
         {/* Decorative Washi Tape Accent */}
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-40 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
           <span className="text-[11px] uppercase font-extrabold text-rose-800 tracking-wider">
-            🎉 FOR NIDHI SINGH
+            🎉 NIDHI + YOU + COCO 🐶
           </span>
         </div>
 
@@ -82,7 +82,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
           animate={{ scale: 1, rotate: 0 }}
           transition={{ ...softSpring, delay: 0.2 }}
         >
-          🎉
+          🎉🐶
         </motion.div>
 
         <motion.h1
@@ -113,7 +113,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
             I knew you couldn&apos;t resist me, Nidhi! 🥰
           </p>
           <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
-            Thank you Nidhi Singh for being my girlfriend, my best friend, and my favorite person to annoy every single day. Here&apos;s to endless laughs, memories & nonsense together! 🥂✨
+            Thank you Nidhi Singh for being my girlfriend, my best friend, and Coco&apos;s favorite human every single day! Here&apos;s to endless laughs, memories & nonsense together! 🐶🥂✨
           </p>
         </motion.div>
 
@@ -123,7 +123,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.6 }}
         >
-          {/* Animated hearts */}
+          {/* Animated hearts & paw icons */}
           <motion.div
             className="flex gap-2 text-2xl"
             animate={{
@@ -135,7 +135,7 @@ export default function Celebration({ onReplay }: CelebrationProps) {
               ease: "easeInOut",
             }}
           >
-            {["💖", "✨", "💕", "✨", "💖"].map((emoji, i) => (
+            {["💖", "🐶", "💕", "🐾", "💖"].map((emoji, i) => (
               <motion.span
                 key={i}
                 animate={{ y: [0, -5, 0] }}

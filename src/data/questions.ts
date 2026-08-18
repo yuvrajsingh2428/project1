@@ -49,15 +49,15 @@ export const questions: Question[] = [
   },
   {
     id: 3,
-    text: "Do you love me more than your favorite snacks? ❤️",
+    text: "Do you love me almost as much as you love Coco? 🐶❤️",
     interaction: "shrinking",
     yesLabel: "YES 100% ❤️",
     noLabel: "NO WAY",
     funnyMessages: [
       "That NO button is shrinking...",
-      "Still trying to click it, Nidhi?",
-      "Babe, really? 😂",
-      "It's microscopic now 😭",
+      "Coco is watching you 🐕",
+      "Coco says press YES! 🐾",
+      "Coco gets extra treats if you say YES 🍖",
     ],
   },
   {
@@ -69,7 +69,7 @@ export const questions: Question[] = [
   },
   {
     id: 5,
-    text: "Am I your absolute favorite person in the whole universe? 🥺",
+    text: "Besides Coco, am I your absolute favorite person in the whole universe? 🥺🐶",
     interaction: "betrayal",
     yesLabel: "YES MY FAVORITE ❤️",
     noLabel: "NO",
@@ -78,14 +78,14 @@ export const questions: Question[] = [
 
 export const finalQuestion = {
   id: 6,
-  text: "Will you officially renew your subscription as my girlfriend forever, Nidhi Singh? ❤️",
+  text: "Will you officially renew your subscription as my girlfriend (and Coco's mom) forever, Nidhi Singh? ❤️🐶",
   interaction: "final" as InteractionType,
   yesLabel: "RENEW FOREVER ❤️",
   noLabel: "CANCEL SUBSCRIPTION",
   funnyMessages: [
     "Cancellation failed Nidhi 😂",
     "Subscription cannot be canceled! 😤",
-    "Nice try 😭",
+    "Coco forbids canceling! 🐕",
     "Okay okay... you have to click RENEW FOREVER anyway 😌",
   ],
 };
