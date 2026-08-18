@@ -6,6 +6,7 @@ import type { Question } from "@/data/questions";
 import { buttonTap, softSpring } from "@/lib/animations";
 import RunawayButton from "./RunawayButton";
 import FakeAnalysis from "./FakeAnalysis";
+import { notifyAnswer } from "@/lib/notify";
 
 interface QuestionCardProps {
   question: Question;
@@ -38,17 +39,19 @@ export default function QuestionCard({
 
   const handleYes = useCallback(() => {
     setShowSuccess(true);
+    notifyAnswer(question.text, "YES ❤️", `Question ${questionNumber} of ${totalQuestions}`);
     setTimeout(() => {
       onYes();
       onComplete();
     }, 1200);
-  }, [onYes, onComplete]);
+  }, [question, questionNumber, totalQuestions, onYes, onComplete]);
 
   const handleNo = useCallback(() => {
     if (!question) return;
+    notifyAnswer(question.text, "NO attempted", `Attempt #${noAttempts + 1}`);
+
     switch (question.interaction) {
       case "runaway":
-        // Handled by RunawayButton component
         break;
 
       case "sure": {
@@ -77,7 +80,6 @@ export default function QuestionCard({
         break;
 
       case "final":
-        // Handled by RunawayButton
         break;
     }
   }, [question, noAttempts, handleYes]);
@@ -222,7 +224,7 @@ export default function QuestionCard({
         </motion.div>
       )}
 
-      {/* 3D Elevated Card — Unclipped Headings & Layered Shadows */}
+      {/* 3D Elevated Card */}
       <motion.div
         className="w-full max-w-sm sm:max-w-md md:max-w-lg mx-auto rounded-[2.5rem] bg-white/95 backdrop-blur-2xl border-2 border-white ring-1 ring-rose-200/60 pt-10 pb-9 px-6 sm:px-10 shadow-[0_25px_60px_-15px_rgba(231,111,113,0.25)] relative preserve-3d"
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
@@ -237,7 +239,7 @@ export default function QuestionCard({
           </span>
         </div>
 
-        {/* Question Text — Completely Unclipped with Generous Line-Height & Padding */}
+        {/* Question Text */}
         <motion.h2
           className="text-2xl sm:text-3xl md:text-4xl font-serif-italic font-extrabold text-gray-800 mt-2 mb-8 leading-normal break-words px-2 relative z-10"
           initial={{ opacity: 0, y: 20 }}

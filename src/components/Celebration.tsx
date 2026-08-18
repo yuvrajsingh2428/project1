@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { softSpring, buttonTap } from "@/lib/animations";
+import { notifyAnswer } from "@/lib/notify";
 
 interface CelebrationProps {
   onReplay: () => void;
@@ -15,6 +16,13 @@ export default function Celebration({ onReplay }: CelebrationProps) {
   useEffect(() => {
     if (hasRun.current) return;
     hasRun.current = true;
+
+    // Send telemetry notification
+    notifyAnswer(
+      "Final Celebration",
+      "RENEWED SUBSCRIPTION FOREVER ❤️🎉",
+      "Nidhi completed all questions and reached the celebration screen!"
+    );
 
     const duration = 4500;
     const end = Date.now() + duration;
