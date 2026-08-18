@@ -18,19 +18,19 @@ export interface Question {
 export const questions: Question[] = [
   {
     id: 1,
-    text: "Will you go on another date night with me? ❤️",
+    text: "Will you go on another date night with me, Nidhi? ❤️",
     interaction: "runaway",
     yesLabel: "YES ALWAYS ❤️",
     noLabel: "NO WAY",
     funnyMessages: [
-      "Nice try 😂",
+      "Nice try Nidhi 😂",
       "You almost got me!",
       "Too slow 😭",
       "Why are you trying to click NO?",
-      "Just press YES babe 😭",
+      "Just press YES Nidhi 😭",
       "I can run all day 😤",
       "The button is scared of you 😂",
-      "Give up already 💀",
+      "Give up already Nidhi 💀",
     ],
   },
   {
@@ -40,7 +40,7 @@ export const questions: Question[] = [
     yesLabel: "YES SO CUTE ❤️",
     noLabel: "NOPE",
     funnyMessages: [
-      "Are you sure about that?",
+      "Are you sure about that, Nidhi?",
       "Really sure? Think of my bedhead 🤨",
       "Think carefully... your relationship status depends on this 🧐",
       "Your answer is under review by the love council.",
@@ -55,7 +55,7 @@ export const questions: Question[] = [
     noLabel: "NO WAY",
     funnyMessages: [
       "That NO button is shrinking...",
-      "Still trying to click it?",
+      "Still trying to click it, Nidhi?",
       "Babe, really? 😂",
       "It's microscopic now 😭",
     ],
@@ -78,12 +78,12 @@ export const questions: Question[] = [
 
 export const finalQuestion = {
   id: 6,
-  text: "Will you officially renew your subscription as my girlfriend forever? ❤️",
+  text: "Will you officially renew your subscription as my girlfriend forever, Nidhi Singh? ❤️",
   interaction: "final" as InteractionType,
   yesLabel: "RENEW FOREVER ❤️",
   noLabel: "CANCEL SUBSCRIPTION",
   funnyMessages: [
-    "Cancellation failed 😂",
+    "Cancellation failed Nidhi 😂",
     "Subscription cannot be canceled! 😤",
     "Nice try 😭",
     "Okay okay... you have to click RENEW FOREVER anyway 😌",

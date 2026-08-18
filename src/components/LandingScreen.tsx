@@ -24,9 +24,9 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
         transition={{ ...softSpring, delay: 0.15 }}
       >
         {/* Floating Washi Tape Stamp */}
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform -rotate-2 backdrop-blur-md shadow-md flex items-center justify-center z-20">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform -rotate-2 backdrop-blur-md shadow-md flex items-center justify-center z-20">
           <span className="text-[11px] uppercase font-extrabold text-rose-800 tracking-wider">
-            💌 FOR MY GIRL
+            💌 FOR NIDHI SINGH
           </span>
         </div>
 
@@ -40,14 +40,14 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
           <span className="text-5xl sm:text-6xl inline-block drop-shadow-md animate-bounce">👀❤️</span>
         </motion.div>
 
-        {/* Title — Fully Padded & Unclipped */}
+        {/* Title — Personal for Nidhi */}
         <motion.h1
           className="text-3xl sm:text-4xl md:text-5xl font-serif-italic font-extrabold text-gray-800 mb-4 leading-normal relative z-10 break-words px-2"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.4 }}
         >
-          Hey you...
+          Hey Nidhi...
         </motion.h1>
 
         {/* Subtitle */}
@@ -69,9 +69,7 @@ export default function LandingScreen({ onStart }: LandingScreenProps) {
           transition={{ ...softSpring, delay: 0.6 }}
           {...buttonTap}
         >
-          {/* Gradient background */}
           <div className="absolute inset-0 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 rounded-2xl" />
-          {/* Shine line */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
           <span className="relative z-10 flex items-center justify-center gap-2 drop-shadow">
             Let&apos;s go

@@ -70,9 +70,9 @@ export default function Celebration({ onReplay }: CelebrationProps) {
         transition={{ ...softSpring, delay: 0.15 }}
       >
         {/* Decorative Washi Tape Accent */}
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-36 h-8 bg-rose-200/90 border border-rose-300/60 rounded-md transform rotate-1 backdrop-blur-md shadow-md flex items-center justify-center z-20">
           <span className="text-[11px] uppercase font-extrabold text-rose-800 tracking-wider">
-            🎉 FOREVER TOGETHER
+            🎉 FOR NIDHI SINGH
           </span>
         </div>
 
@@ -85,7 +85,6 @@ export default function Celebration({ onReplay }: CelebrationProps) {
           🎉
         </motion.div>
 
-        {/* Heading — Unclipped & Padded */}
         <motion.h1
           className="text-3xl sm:text-4xl md:text-5xl font-serif-italic font-extrabold text-rose-500 mb-3 leading-normal tracking-tight relative z-10 break-words px-2"
           initial={{ opacity: 0, y: 30 }}
@@ -111,10 +110,10 @@ export default function Celebration({ onReplay }: CelebrationProps) {
           transition={{ ...softSpring, delay: 0.5 }}
         >
           <p className="text-base font-extrabold text-gray-800 mb-2">
-            I knew you couldn&apos;t resist me! 🥰
+            I knew you couldn&apos;t resist me, Nidhi! 🥰
           </p>
           <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
-            Thank you for being my girlfriend, my best friend, and my favorite person to annoy every single day. Here&apos;s to endless laughs, memories & nonsense! 🥂✨
+            Thank you Nidhi Singh for being my girlfriend, my best friend, and my favorite person to annoy every single day. Here&apos;s to endless laughs, memories & nonsense together! 🥂✨
           </p>
         </motion.div>
 
